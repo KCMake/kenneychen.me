@@ -1,0 +1,34 @@
+[
+  {
+    "src": "/images/photography/placeholder-1.webp",
+    "name": "Placeholder Photo 1",
+    "date": "October 13, 2026",
+    "takenAt": "2026-10-13T18:17:30",
+    "width": 1920,
+    "height": 1440
+  },
+  {
+    "src": "/images/photography/placeholder-2.webp",
+    "name": "Placeholder Photo 2",
+    "date": "September 2, 2026",
+    "takenAt": "2026-09-02T09:05:00",
+    "width": 1440,
+    "height": 1920
+  },
+  {
+    "src": "/images/photography/placeholder-3.webp",
+    "name": "Placeholder Photo 3",
+    "date": "July 21, 2026",
+    "takenAt": "2026-07-21T20:41:00",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "src": "/images/photography/placeholder-4.webp",
+    "name": "Placeholder Photo 4",
+    "date": "May 4, 2026",
+    "takenAt": "2026-05-04T07:12:00",
+    "width": 1600,
+    "height": 2000
+  }
+]

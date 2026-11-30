@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /dev/
+
+# The original site also blocks AI crawlers. To do the same, uncomment:
+# User-agent: GPTBot
+# User-agent: ChatGPT-User
+# User-agent: Google-Extended
+# User-agent: CCBot
+# User-agent: anthropic-ai
+# User-agent: Claude-Web
+# Disallow: /
+
+Sitemap: https://kenneychen.me/sitemap.xml

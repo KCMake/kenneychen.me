@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.DS_Store
+/reference/*.png
+scripts/.cache/
+scripts/__pycache__/
+_to_delete/
+_incoming/

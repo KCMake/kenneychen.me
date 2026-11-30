@@ -1,0 +1,35 @@
+{
+  "name": "kenneychen-site",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build --turbopack",
+    "start": "next start",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "badge": "node --experimental-strip-types scripts/make-badge.ts",
+    "signature": "python3 scripts/trace-signature.py scripts/.cache/signature-trace.json && node --experimental-strip-types scripts/build-signature.ts scripts/.cache/signature-trace.json",
+    "favicons": "python3 scripts/make-favicons.py"
+  },
+  "dependencies": {
+    "lucide-react": "0.577.0",
+    "matter-js": "^0.20.0",
+    "motion": "^14.14.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/matter-js": "^0.20.2",
+    "@types/node": "^26.6.11",
+    "@types/opentype.js": "^1.3.10",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "flubber": "^0.4.2",
+    "opentype.js": "^2.0.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  }
+}

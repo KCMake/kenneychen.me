@@ -1,0 +1,1005 @@
+/*
+ * Tailwind v4 is used only for its preflight reset (plus the theme values it reads).
+ * Everything else in this file is hand-written.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+
+@theme {
+  --default-font-family: var(--font-ui);
+  --default-transition-duration: 0.15s;
+  --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Color tokens ---------- */
+
+@property --background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fcfcfc;
+}
+
+@property --foreground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #29261f;
+}
+
+@property --muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #746e64;
+}
+
+:root {
+  color-scheme: light;
+  --background: #fcfcfc;
+  --foreground: #29261f;
+  --muted: #746e64;
+  --glass-bg: #f4f1eb;
+  --accent: #a1482e;
+  --underline-color: #c9c2b6;
+
+  --font-ui: var(--font-open-sans), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --page-gutter: clamp(1.25rem, 5vw, 5rem);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #1e1e1e;
+  --foreground: #e8e8e8;
+  --muted: #ababab;
+  --glass-bg: #252525;
+  --accent: #b0b0b0;
+  --underline-color: #626262;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --background: #1e1e1e;
+    --foreground: #e8e8e8;
+    --muted: #ababab;
+    --glass-bg: #252525;
+    --accent: #b0b0b0;
+    --underline-color: #626262;
+  }
+}
+
+/* ---------- Document ---------- */
+
+html {
+  background: var(--background);
+  color: var(--foreground);
+  scrollbar-gutter: stable;
+  min-width: 320px;
+  scroll-padding-top: calc(var(--site-header-height, 10rem) + 1rem);
+  scroll-padding-bottom: calc(var(--site-footer-height, 9rem) + 1rem);
+  transition:
+    --background 0.48s ease-in-out,
+    --foreground 0.48s ease-in-out,
+    --muted 0.48s ease-in-out;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-eb-garamond), Garamond, "Times New Roman", serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.antialiased {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 1.0625rem;
+  }
+}
+
+::selection {
+  color: var(--foreground);
+  background: rgba(20, 158, 175, 0.3);
+}
+
+/* ---------- Links and focus ---------- */
+
+a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a,
+button {
+  transition:
+    color 0.16s,
+    text-decoration-color 0.16s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.5rem 1rem;
+  background: var(--background);
+  color: var(--foreground);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* ---------- Layout ---------- */
+
+.site-shell {
+  /* N = masthead width in em, domain suffix included. "Kenney Chen.me" measures 5.42em in
+     EB Garamond; rounded up with the same headroom the original uses (6.03 -> 6.1). */
+  --masthead-em-width: 5.5;
+  --masthead-full-size: clamp(3rem, 12vw, 10.5rem);
+  --header-full-top: clamp(4.5rem, 6vw, 5rem);
+  --header-full-nav-gap: 1.25rem;
+
+  width: calc(100% - 2 * var(--page-gutter));
+  max-width: 80rem;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+@media (max-width: 1000px) {
+  .site-shell {
+    --header-full-top: 5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .site-shell {
+    --header-full-nav-gap: 1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-shell {
+    --masthead-full-size: min(
+      3rem,
+      calc((100vw - 2 * var(--page-gutter)) / var(--masthead-em-width))
+    );
+  }
+}
+
+.site-main {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-top: clamp(1.5rem, 2.5vw, 2rem);
+  padding-bottom: calc(var(--site-footer-height, 9rem) + 2rem);
+}
+
+.site-main:focus,
+.site-main:focus-visible {
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  .site-main {
+    padding-bottom: calc(var(--site-footer-height, 12rem) + 1.5rem);
+  }
+}
+
+.page-content {
+  max-width: 48rem;
+}
+
+/* ---------- Header ---------- */
+
+.site-header-spacer {
+  flex: none;
+  height: calc(
+    var(--header-full-top) + var(--masthead-full-size) + var(--header-full-nav-gap) + 2.05rem
+  );
+}
+
+.site-header {
+  --header-progress: 0;
+  --header-top: calc(
+    var(--header-full-top) * (1 - var(--header-progress)) + 1rem * var(--header-progress)
+  );
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  margin-inline: auto;
+  z-index: 20;
+  width: calc(100% - 2 * var(--page-gutter));
+  max-width: 80rem;
+  padding-top: var(--header-top);
+  padding-bottom: calc(0.75rem * var(--header-progress));
+}
+
+/* Full-bleed band so content scrolls underneath the header. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background: var(--background);
+  pointer-events: none;
+}
+
+.masthead {
+  margin: 0 0 0 -0.035em;
+  width: fit-content;
+  font-family: var(--font-eb-garamond), Garamond, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: calc(var(--masthead-full-size) * (1 - 0.55 * var(--header-progress)));
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.masthead-name {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+}
+
+/* Fixed at 45% of the full size, so it matches the name once the header has shrunk. */
+.masthead-domain {
+  display: inline-block;
+  font-size: calc(var(--masthead-full-size) * 0.45);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  transition: opacity 0.4s 0.5s;
+}
+
+.masthead-piece-trigger {
+  display: inline-block;
+  vertical-align: baseline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.masthead-piece-trigger:disabled {
+  cursor: default;
+}
+
+/* Zero-size marker whose top is the line's baseline (used to place the overlay). */
+.masthead-baseline {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
+}
+
+.masthead-hover-svg {
+  position: absolute;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.masthead-hover-glyph {
+  visibility: hidden;
+}
+
+.masthead-name[data-outline-ready] .masthead-hover-glyph {
+  visibility: visible;
+}
+
+.masthead-name[data-outline-ready] [data-name-letter] {
+  opacity: 0;
+}
+
+.masthead-name .masthead-hover-glyph[data-fallen],
+.masthead-name .masthead-domain[data-fallen] {
+  visibility: hidden;
+}
+
+/* ---------- Dropped letters ---------- */
+
+.signature-physics-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  color: var(--foreground);
+  pointer-events: none;
+}
+
+.signature-physics-piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.signature-physics-piece[data-dragging] {
+  cursor: grabbing;
+}
+
+.signature-physics-layer[data-state="returning"] .signature-physics-piece {
+  pointer-events: none;
+}
+
+.signature-physics-piece svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* ---------- Signature intro ---------- */
+
+.signature-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  overflow: hidden;
+  color: var(--foreground);
+  pointer-events: none;
+}
+
+html[data-signature-intro] .signature-intro {
+  display: block;
+}
+
+html[data-signature-intro="pending"] .masthead,
+html[data-signature-intro="playing"] .masthead {
+  opacity: 0;
+}
+
+html[data-signature-intro] .masthead-domain {
+  opacity: 0;
+}
+
+.signature-curtain {
+  position: absolute;
+  inset: 0;
+  background: var(--background);
+}
+
+.signature-mark {
+  position: absolute;
+  opacity: 0;
+}
+
+.signature-intro[data-phase="writing"] .signature-mark,
+.signature-intro[data-phase="moving"] .signature-mark,
+.signature-intro[data-phase="morphing"] .signature-mark {
+  opacity: 1;
+}
+
+.signature-mark svg {
+  display: block;
+  overflow: visible;
+}
+
+/* ---------- Navigation ---------- */
+
+.navbar {
+  margin-top: calc(
+    var(--header-full-nav-gap) * (1 - var(--header-progress)) + 0.5rem * var(--header-progress)
+  );
+  font-family: var(--font-ui);
+  font-size: 1rem;
+}
+
+.navbar ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.35em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  color: var(--foreground);
+  opacity: 0.5;
+  transition:
+    color 0.16s,
+    text-decoration-color 0.16s,
+    opacity 0.16s;
+}
+
+.navbar a[aria-current="page"],
+.navbar a:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navbar a:hover {
+    opacity: 1;
+  }
+
+  .navbar:has(a:hover) a:not(:hover) {
+    opacity: 0.25;
+  }
+}
+
+/* ---------- Header utility and webring ---------- */
+
+.header-utility {
+  position: absolute;
+  top: var(--header-top);
+  right: 0;
+  color: var(--muted);
+}
+
+.webring {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.webring a {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.webring-home {
+  font-style: italic;
+}
+
+@media (max-width: 1000px) {
+  .header-utility {
+    top: calc(1.5rem * (1 - var(--header-progress)) + 1rem * var(--header-progress));
+  }
+}
+
+@media (max-width: 767px) {
+  .masthead {
+    font-size: var(--masthead-full-size);
+  }
+
+  .header-utility {
+    opacity: max(0, calc(1 - var(--header-progress) / 0.25));
+  }
+
+  .site-header[data-utility-hidden] .header-utility {
+    visibility: hidden;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  position: fixed;
+  bottom: 0;
+  inset-inline: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+  padding-inline: max(var(--page-gutter), calc((100% - 80rem) / 2));
+  background: var(--background);
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* Covers overscroll below the viewport. */
+.site-footer::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  height: max(10rem, env(safe-area-inset-bottom, 0px));
+  background: var(--background);
+  pointer-events: none;
+}
+
+.footer-start {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.footer-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-meta p {
+  margin: 0;
+  font-family: var(--font-ui);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.35em;
+  font-family: var(--font-ui);
+}
+
+.footer-links a {
+  padding-block: 0.25rem;
+  color: var(--foreground);
+}
+
+/* ---------- Theme toggle ---------- */
+
+.theme-toggle-btn {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-left: -0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.theme-toggle-btn:hover {
+  color: var(--foreground);
+}
+
+.theme-toggle-btn:disabled {
+  cursor: default;
+}
+
+.theme-toggle-hover {
+  position: relative;
+  display: block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.theme-toggle-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.theme-toggle-icon svg {
+  display: block;
+}
+
+[data-theme="dark"] [data-theme-icon="light"],
+:root:not([data-theme="dark"]) [data-theme-icon="dark"] {
+  display: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .theme-toggle-hover {
+    transition: transform 0.22s var(--ease-ui);
+  }
+
+  .theme-toggle-btn:hover .theme-toggle-hover,
+  .theme-toggle-btn:focus-visible .theme-toggle-hover {
+    transform: rotate(15deg);
+  }
+}
+
+/* ---------- Badge shelf ---------- */
+
+.badge-tray {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge-tray li {
+  display: block;
+}
+
+.badge-control {
+  margin-inline-start: -0.5rem;
+}
+
+.badge-link,
+.badge-link img,
+.badge-link svg {
+  display: block;
+  width: 88px;
+  height: 31px;
+}
+
+.badge-link--own {
+  color: var(--foreground);
+}
+
+.badge-toggle {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.badge-toggle:hover {
+  color: var(--foreground);
+}
+
+.badge-toggle svg {
+  display: block;
+  transition: transform 0.3s ease-in-out;
+}
+
+.badge-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.badge-toggle-vertical {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.16s 0.14s,
+    opacity 0.16s 0.14s;
+}
+
+.badge-toggle[aria-expanded="true"] .badge-toggle-vertical {
+  transform: scaleY(0);
+  opacity: 0;
+}
+
+.footer-badge-toggle {
+  display: none;
+}
+
+/* ---------- Footer, mobile ---------- */
+
+@media (max-width: 600px) {
+  .site-footer {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "badges badges"
+      "meta social";
+    align-items: center;
+    gap: 0 1rem;
+  }
+
+  .footer-start {
+    display: contents;
+  }
+
+  .badge-shelf {
+    grid-area: badges;
+    display: grid;
+    grid-template-rows: minmax(0, 0fr);
+    align-self: end;
+    margin: -0.5rem -0.5rem 0;
+    padding-inline: 0.5rem;
+    overflow: hidden;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.32s var(--ease-ui),
+      visibility 0s 0.32s;
+  }
+
+  .badge-shelf[data-expanded="true"] {
+    grid-template-rows: minmax(0, 1fr);
+    visibility: visible;
+    transition:
+      grid-template-rows 0.32s var(--ease-ui) var(--badge-reveal-time, 0s),
+      visibility 0s 0s;
+  }
+
+  .badge-tray {
+    align-self: end;
+    padding-block: 0.5rem 0.75rem;
+  }
+
+  .badge-shelf[data-collapsing] .badge-tray {
+    min-height: var(--badge-tray-height, auto);
+  }
+
+  .badge-own {
+    opacity: 0;
+    transition: opacity 0.16s var(--badge-own-exit-delay, 0s);
+  }
+
+  .badge-shelf[data-expanded="true"] .badge-own {
+    opacity: 1;
+    transition: opacity 0.2s;
+  }
+
+  .badge-tray .badge-control,
+  .footer-meta p {
+    display: none;
+  }
+
+  .footer-meta {
+    grid-area: meta;
+    gap: 0;
+  }
+
+  .footer-badge-toggle {
+    display: grid;
+  }
+
+  .footer-links {
+    grid-area: social;
+    justify-content: flex-end;
+  }
+}
+
+/* ---------- Index lists (Experience, Projects) ---------- */
+
+.page-content--index {
+  max-width: none;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  container-type: inline-size;
+}
+
+.index-groups {
+  display: grid;
+  gap: 1rem;
+}
+
+.index-heading {
+  margin: 0 0 0.5rem;
+  font-size: inherit;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.index-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.index-entry {
+  transition: opacity 0.16s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .index-list:has(.index-entry:hover) .index-entry:not(:hover) {
+    opacity: 0.4;
+  }
+}
+
+.index-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name meta";
+  align-items: baseline;
+  gap: 0.125rem 1rem;
+  padding-block: 0.125rem;
+  color: var(--foreground);
+  font-weight: 400;
+  line-height: 1.45;
+  list-style: none;
+  cursor: pointer;
+}
+
+.index-row::marker {
+  content: "";
+}
+
+.index-row::-webkit-details-marker {
+  display: none;
+}
+
+.index-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.index-toggle {
+  position: absolute;
+  top: 0.125rem;
+  left: -1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1.45em;
+  opacity: 0;
+  transition: opacity 0.16s;
+}
+
+.index-toggle svg {
+  display: block;
+}
+
+.index-row:hover .index-toggle,
+.index-row:focus-visible .index-toggle,
+.index-disclosure[open] .index-toggle {
+  opacity: 1;
+}
+
+.index-toggle-vertical {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.16s,
+    opacity 0.16s;
+}
+
+.index-disclosure[open] .index-toggle-vertical {
+  transform: scaleY(0);
+  opacity: 0;
+}
+
+.index-name {
+  grid-area: name;
+  width: fit-content;
+}
+
+.index-meta {
+  grid-area: meta;
+  justify-self: end;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.index-details {
+  display: grid;
+  gap: 0.625rem;
+  max-width: 80ch;
+  padding-block: 0.25rem 1rem;
+  color: var(--muted);
+  text-align: left;
+}
+
+.index-details p {
+  margin: 0;
+}
+
+.index-details strong {
+  color: var(--foreground);
+  font-weight: 400;
+}
+
+.index-disclosure[open] .index-details {
+  animation: index-details-in 0.16s ease-out;
+}
+
+@keyframes index-details-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.index-detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1rem;
+}
+
+.index-detail-links a {
+  text-decoration: underline;
+  text-decoration-color: var(--underline-color);
+}
+
+.index-detail-links a:hover {
+  color: var(--foreground);
+}
+
+.index-technologies {
+  font-size: 1rem;
+}
+
+/* Projects: repo link always in column 1, live link in column 2. */
+.index-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1.5rem);
+  justify-content: end;
+  gap: 0.5rem;
+}
+
+/* Experience: company, years, role. */
+.experience-row {
+  grid-template-columns: minmax(7rem, 1fr) 7rem minmax(0, 17rem);
+  grid-template-areas: "name meta role";
+  align-items: start;
+  column-gap: 0.75rem;
+}
+
+.experience-years {
+  justify-self: stretch;
+  font-variant-numeric: tabular-nums;
+}
+
+.index-role {
+  grid-area: role;
+}
+
+.experience-company-short,
+.experience-role-detail {
+  display: none;
+}
+
+@container (max-width: 40rem) {
+  .experience-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "name meta";
+  }
+
+  .experience-row .index-role,
+  .experience-company-full {
+    display: none;
+  }
+
+  .experience-company-short {
+    display: inline;
+  }
+
+  .experience-role-detail {
+    display: block;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *:not(.masthead-domain),
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

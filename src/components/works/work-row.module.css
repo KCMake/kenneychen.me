@@ -1,0 +1,36 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+  color: inherit;
+}
+
+.link:hover,
+.link:focus-visible {
+  color: var(--foreground);
+}
+
+.link svg {
+  display: block;
+  transition: transform 0.18s;
+}
+
+.repo {
+  grid-column: 1;
+}
+
+.live {
+  grid-column: 2;
+}
+
+.repo:hover svg,
+.repo:focus-visible svg {
+  transform: rotate(17deg);
+}
+
+.live:hover svg,
+.live:focus-visible svg {
+  transform: rotate(45deg);
+}

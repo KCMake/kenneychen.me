@@ -1,0 +1,44 @@
+[
+  {
+    "title": "Free Curb ATL",
+    "tech": "Python, JavaScript, Leaflet, GitHub Actions",
+    "description": "A web map of free street parking in Atlanta. It classifies about 2,035 street blocks from the city's street data and hand-checked listings, and accounts for meter hours, so you can see which curbs are free on a given day and time. Tests run in CI and the map deploys automatically.",
+    "repo": "https://github.com/KCMake/atl-free-parking",
+    "link": "https://kcmake.github.io/atl-free-parking/"
+  },
+  {
+    "title": "SideQuest",
+    "tech": "Node.js, Next.js, OpenAI API, Google Calendar API, Swift",
+    "description": "Built at HackGT 13: an iMessage extension that reads a group chat and turns \"we should hang out\" into three ranked plans, checks everyone's Google Calendar availability, lets friends vote, and exports the final plan. I built the backend and the OpenAI and Google Calendar integrations; a teammate wrote the Swift extension.",
+    "repo": "https://github.com/Costco1500/MKASideQuestFINAL",
+    "link": ""
+  },
+  {
+    "title": "ESP32 Wi-Fi Room Monitor",
+    "tech": "ESP32, Arduino C++, I2C, Wi-Fi, DHT11, OLED",
+    "description": "My ECE 1100 Discovery Project: an ESP32 that reads temperature, humidity and light, shows them on an OLED screen, and serves them on a live web dashboard over Wi-Fi.",
+    "repo": "https://github.com/KCMake/esp32-room-monitor",
+    "link": "https://kcmake.github.io/assets/discovery-demo.mp4"
+  },
+  {
+    "title": "AgriNexus 2.0",
+    "tech": "ESP32-S3, TinyML, Python, C++, FreeRTOS",
+    "description": "A smart nitrogen-management system for precision agriculture, built as team lead for TSA Engineering Design. Sensors and MOSFET-driven dosing pumps water and fertilize plants based on a small on-device model that predicts soil moisture. In a three-week trial it used about 28% less water and 18% less fertilizer than a control tray; it placed 5th in Georgia and advanced to nationals.",
+    "repo": "",
+    "link": ""
+  },
+  {
+    "title": "ITrade",
+    "tech": "Python, Docker, Model Context Protocol, OAuth 2.0",
+    "description": "In progress: an open-source framework for AI trading agents in which every action is logged and kept within hard limits. Agents run in an isolated Docker sandbox on a cloud Linux VM.",
+    "repo": "",
+    "link": ""
+  },
+  {
+    "title": "Portify",
+    "tech": "Google Apps Script, JavaScript, Google Sheets",
+    "description": "Reads Georgia Tech's newsletter emails and logs scholarships, internships and research postings into a Google Sheet. It triggers on messages filed into a folder, since the mail server blocks forwarding to outside addresses.",
+    "repo": "",
+    "link": ""
+  }
+]
