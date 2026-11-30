@@ -18,9 +18,11 @@ Stack: Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4
 
 ## Deploy (Vercel)
 
-1. Push this folder to a GitHub repository.
-2. On vercel.com: **Add New → Project**, import the repository, keep the defaults (framework: Next.js), and deploy.
-3. Add `kenneychen.me` under **Settings → Domains** and follow Vercel's DNS instructions at your registrar. The site's URL, footer text, sitemap and robots.txt already point to kenneychen.me.
+Live at **https://kenneychen.me** (Vercel project `kenneychen-me`, Hobby plan, from `KCMake/kenneychen.me`). Every push to `main` deploys automatically; other branches get preview URLs.
+
+- DNS at Namecheap: `A @ 216.198.79.1` and `CNAME www 2f18f051863babba.vercel-dns-017.com.`
+- `www.kenneychen.me` redirects (308) to `kenneychen.me`, which is the canonical URL used by the sitemap, robots.txt and social tags.
+- Fallback URL: https://kenneychen-me.vercel.app
 
 ## Editing content
 
