@@ -16,11 +16,11 @@ export const experiences: Experience[] = [
     id: "cogni",
     role: "Co-Founder",
     company: "Cogni",
-    href: "https://cogni.getnow.workers.dev",
+    href: "https://github.com/KCMake/cogni",
     context: "Current",
     period: "Oct 2026 – Present",
     description:
-      "Building Cogni, an open-source memory engine that gives AI agents long-term memory modeled on human cognition. It captures facts, events and preferences from conversations, consolidates them, recalls what's relevant when it's needed, and forgets what's outdated.",
+      "Building Cogni, an open-source memory for AI coding agents that checks itself. Notes are stored with the code that supports them and re-checked against the syntax tree before an agent relies on them, so outdated notes are flagged instead of trusted. A command line tool and MCP server for Python and TypeScript, tested on 30 open-source projects.",
   },
   {
     id: "osho",
