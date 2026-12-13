@@ -1,5 +1,12 @@
 [
   {
+    "title": "Cogni",
+    "tech": "Python, TypeScript, tree-sitter, Model Context Protocol, GitHub Actions",
+    "description": "An open-source memory for AI coding agents that checks itself. Each note is stored with the lines of code that support it, and before an agent relies on a note, Cogni re-checks what those lines mean using the Python and TypeScript syntax trees: a reformatted file stays quiet, a changed default or condition is flagged with the old and new code. It is a command line tool and an MCP server and calls no AI model. On 30 open-source projects, with an answer key built from git history, it flagged 96.4% to 99.6% of outdated notes and wrongly flagged 1.2% to 2.9% of true ones. Whether agents do better with it is not measured yet.",
+    "repo": "https://github.com/KCMake/cogni",
+    "link": ""
+  },
+  {
     "title": "Free Curb ATL",
     "tech": "Python, JavaScript, Leaflet, GitHub Actions",
     "description": "A web map of free street parking in Atlanta. It classifies about 2,035 street blocks from the city's street data and hand-checked listings, and accounts for meter hours, so you can see which curbs are free on a given day and time. Tests run in CI and the map deploys automatically.",
