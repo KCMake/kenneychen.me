@@ -2,9 +2,9 @@
   {
     "title": "Cogni",
     "tech": "Python, TypeScript, tree-sitter, Model Context Protocol, GitHub Actions",
-    "description": "An open-source memory for AI coding agents that checks itself. Each note is stored with the lines of code that support it, and before an agent relies on a note, Cogni re-checks what those lines mean using the Python and TypeScript syntax trees: a reformatted file stays quiet, a changed default or condition is flagged with the old and new code. It is a command line tool and an MCP server and calls no AI model. On 30 open-source projects, with an answer key built from git history, it flagged 96.4% to 99.6% of outdated notes and wrongly flagged 1.2% to 2.9% of true ones. Whether agents do better with it is not measured yet.",
+    "description": "An open-source memory for AI coding agents that checks itself. Each note is stored with the lines of code that support it, and before an agent relies on a note, Cogni re-checks what those lines mean using the Python, TypeScript, JavaScript and Go syntax trees: a reformatted file stays quiet, a changed default or condition is flagged with the old and new code. It is a command line tool and an MCP server and calls no AI model. On 49 open-source projects, with an answer key built from git history, it flagged 96.2% to 99.6% of outdated notes and wrongly flagged 1.2% to 3.1% of true ones. In a pre-registered study where an agent could read only two files, it answered 108 of 108 questions about stale notes correctly, against 36% with unchecked notes.",
     "repo": "https://github.com/KCMake/cogni",
-    "link": ""
+    "link": "https://cogni.getnow.workers.dev"
   },
   {
     "title": "Free Curb ATL",

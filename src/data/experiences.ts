@@ -20,7 +20,7 @@ export const experiences: Experience[] = [
     context: "Current",
     period: "Oct 2026 – Present",
     description:
-      "Building Cogni, an open-source memory for AI coding agents that checks itself. Notes are stored with the code that supports them and re-checked against the syntax tree before an agent relies on them, so outdated notes are flagged instead of trusted. A command line tool and MCP server for Python and TypeScript, tested on 30 open-source projects.",
+      "Building Cogni, an open-source memory for AI coding agents that checks itself. Notes are stored with the code that supports them and re-checked against the syntax tree before an agent relies on them, so outdated notes are flagged instead of trusted. A command line tool and MCP server for Python, TypeScript, JavaScript and Go, tested on 49 open-source projects.",
   },
   {
     id: "osho",
